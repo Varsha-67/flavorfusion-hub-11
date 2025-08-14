@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, ShoppingCart, User, LogOut, ChevronDown } from "lucide-react";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
@@ -15,6 +15,7 @@ interface NavigationProps {
 const Navigation = ({ cartItems = 0, isLoggedIn: propIsLoggedIn, userType: propUserType }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const { user, isLoggedIn: contextIsLoggedIn, logout } = useAuth();
   
   // Use context values if available, otherwise fall back to props
@@ -50,6 +51,16 @@ const Navigation = ({ cartItems = 0, isLoggedIn: propIsLoggedIn, userType: propU
   };
 
   const links = getNavigationLinks();
+
+  const handleLogout = () => {
+    logout();
+    // If admin, redirect to login page, otherwise redirect to home
+    if (userType === 'admin') {
+      navigate('/login');
+    } else {
+      navigate('/');
+    }
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -109,7 +120,7 @@ const Navigation = ({ cartItems = 0, isLoggedIn: propIsLoggedIn, userType: propU
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={logout} className="text-destructive">
+                  <DropdownMenuItem onClick={handleLogout} className="text-destructive">
                     <LogOut className="h-4 w-4 mr-2" />
                     Logout
                   </DropdownMenuItem>
