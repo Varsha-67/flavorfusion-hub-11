@@ -8,34 +8,16 @@ import {
   Clock,
   Star,
   ChefHat,
-  Settings,
-  LogOut
+  Settings
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/ui/navigation";
 import Footer from "@/components/ui/footer";
-import { Link, useNavigate } from "react-router-dom";
-import { useToast } from "@/hooks/use-toast";
+import { Link } from "react-router-dom";
 
 const AdminDashboard = () => {
-  const navigate = useNavigate();
-  const { toast } = useToast();
-
-  const handleLogout = () => {
-    // Clear admin session (in real app this would clear tokens/cookies)
-    localStorage.removeItem('adminSession');
-    sessionStorage.clear();
-    
-    toast({
-      title: "Logged out successfully",
-      description: "You have been logged out of the admin panel.",
-    });
-    
-    // Redirect to home page
-    navigate('/');
-  };
   // Mock data - in real app this would come from Supabase
   const stats = {
     todayOrders: 47,
@@ -116,14 +98,6 @@ const AdminDashboard = () => {
                     Settings
                   </Button>
                 </Link>
-                <Button 
-                  variant="outline" 
-                  className="border-red-300 text-red-100 hover:bg-red-100 hover:text-red-700"
-                  onClick={handleLogout}
-                >
-                  <LogOut className="h-4 w-4 mr-2" />
-                  Admin Logout
-                </Button>
               </div>
             </div>
           </div>
