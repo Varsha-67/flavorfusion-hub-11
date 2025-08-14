@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Flavor Fusion Restaurant Design System - Elegant & Warm */
+
+@layer base {
+  :root {
+    /* Core Restaurant Palette */
+    --background: 45 15% 97%;
+    --foreground: 0 25% 15%;
+
+    --card: 45 20% 98%;
+    --card-foreground: 0 25% 15%;
+
+    --popover: 45 20% 98%;
+    --popover-foreground: 0 25% 15%;
+
+    /* Rich Burgundy Primary */
+    --primary: 0 75% 25%;
+    --primary-foreground: 45 15% 97%;
+    --primary-hover: 0 75% 20%;
+    --primary-glow: 0 75% 35%;
+
+    /* Warm Gold Secondary */
+    --secondary: 45 85% 60%;
+    --secondary-foreground: 0 25% 15%;
+    --secondary-hover: 45 85% 55%;
+
+    /* Elegant Neutrals */
+    --muted: 40 10% 92%;
+    --muted-foreground: 0 10% 40%;
+
+    /* Gold Accent */
+    --accent: 45 90% 65%;
+    --accent-foreground: 0 25% 15%;
+
+    /* Status Colors */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 45 15% 97%;
+    
+    --success: 120 60% 35%;
+    --success-foreground: 45 15% 97%;
+
+    /* Borders & Inputs */
+    --border: 40 15% 85%;
+    --input: 40 15% 90%;
+    --ring: 0 75% 25%;
+
+    --radius: 0.75rem;
+
+    /* Restaurant Specific Design Tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(0 75% 25% / 0.9), hsl(0 75% 20% / 0.7));
+    --card-shadow: 0 8px 30px hsl(0 75% 25% / 0.1);
+    --card-shadow-hover: 0 12px 40px hsl(0 75% 25% / 0.15);
+    --gold-shimmer: linear-gradient(45deg, hsl(45 85% 60%), hsl(45 90% 65%), hsl(45 85% 60%));
+    
+    /* Sidebar (Admin) */
+    --sidebar-background: 0 25% 8%;
+    --sidebar-foreground: 45 15% 90%;
+    --sidebar-primary: 0 75% 25%;
+    --sidebar-primary-foreground: 45 15% 97%;
+    --sidebar-accent: 0 25% 12%;
+    --sidebar-accent-foreground: 45 15% 90%;
+    --sidebar-border: 0 25% 15%;
+    --sidebar-ring: 45 85% 60%;
+  }
+
+  .dark {
+    /* Dark mode for restaurant - Rich, elegant dark theme */
+    --background: 0 25% 8%;
+    --foreground: 45 15% 95%;
+
+    --card: 0 25% 10%;
+    --card-foreground: 45 15% 95%;
+
+    --popover: 0 25% 10%;
+    --popover-foreground: 45 15% 95%;
+
+    --primary: 45 85% 60%;
+    --primary-foreground: 0 25% 8%;
+    --primary-hover: 45 85% 55%;
+    --primary-glow: 45 85% 70%;
+
+    --secondary: 0 75% 30%;
+    --secondary-foreground: 45 15% 95%;
+    --secondary-hover: 0 75% 25%;
+
+    --muted: 0 20% 15%;
+    --muted-foreground: 45 10% 70%;
+
+    --accent: 45 90% 65%;
+    --accent-foreground: 0 25% 8%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 45 15% 95%;
+    
+    --success: 120 60% 45%;
+    --success-foreground: 45 15% 95%;
+
+    --border: 0 20% 18%;
+    --input: 0 20% 15%;
+    --ring: 45 85% 60%;
+    
+    /* Dark mode gradients */
+    --hero-gradient: linear-gradient(135deg, hsl(0 25% 8% / 0.9), hsl(0 25% 5% / 0.8));
+    --card-shadow: 0 8px 30px hsl(0 0% 0% / 0.3);
+    --card-shadow-hover: 0 12px 40px hsl(0 0% 0% / 0.4);
+    
+    --sidebar-background: 0 25% 5%;
+    --sidebar-foreground: 45 15% 90%;
+    --sidebar-primary: 45 85% 60%;
+    --sidebar-primary-foreground: 0 25% 8%;
+    --sidebar-accent: 0 25% 10%;
+    --sidebar-accent-foreground: 45 15% 90%;
+    --sidebar-border: 0 25% 12%;
+    --sidebar-ring: 45 85% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  /* Beautiful scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-hover;
+  }
+}
+
+@layer components {
+  /* Restaurant specific utility classes */
+  .hero-text {
+    @apply text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .card-elegant {
+    @apply bg-card border border-border rounded-xl shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all duration-300;
+  }
+  
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-primary-hover text-primary-foreground hover:from-primary-hover hover:to-primary px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300;
+  }
+  
+  .btn-secondary-outline {
+    @apply border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  }
+  
+  .gold-accent {
+    @apply text-secondary font-semibold;
+  }
+  
+  .food-card {
+    @apply card-elegant overflow-hidden hover:scale-[1.02] cursor-pointer;
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  .container-padding {
+    @apply px-4 md:px-6 lg:px-8;
+  }
+}
